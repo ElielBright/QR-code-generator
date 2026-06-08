@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Studio — Premium QR Code Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="13" height="13" rx="2.5" fill="url(#g1)"/>
+            <rect x="23" y="4" width="13" height="13" rx="2.5" fill="url(#g1)"/>
+            <rect x="4" y="23" width="13" height="13" rx="2.5" fill="url(#g1)"/>
+            <rect x="7" y="7" width="7" height="7" rx="1" fill="white" opacity="0.9"/>
+            <rect x="26" y="7" width="7" height="7" rx="1" fill="white" opacity="0.9"/>
+            <rect x="7" y="26" width="7" height="7" rx="1" fill="white" opacity="0.9"/>
+            <rect x="23" y="23" width="4" height="4" rx="1" fill="url(#g1)"/>
+            <rect x="29" y="23" width="4" height="4" rx="1" fill="url(#g1)"/>
+            <rect x="23" y="29" width="4" height="4" rx="1" fill="url(#g1)"/>
+            <rect x="29" y="29" width="4" height="4" rx="1" fill="url(#g1)"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a855f7"/>
+                <stop offset="1" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>QR Studio</h1>
+          <span class="brand-sub">Premium Generator</span>
+        </div>
+      </div>
+      <p class="tagline">Design beautiful, scannable QR codes with custom styles &amp; branding</p>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- LEFT: Controls -->
+    <div class="controls">
+
+      <!-- Content -->
+      <section class="section">
+        <div class="section-label">
+          <svg class="section-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h10a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1zm0 4a1 1 0 0 1 1-1h6a1 1 0 0 1 0 2H3a1 1 0 0 1-1-1z"/></svg>
+          Content
+        </div>
+        <textarea id="text-input" placeholder="Paste a URL, type a message, phone number…" rows="3"></textarea>
+      </section>
+
+      <!-- Pattern Style -->
+      <section class="section">
+        <div class="section-label">
+          <svg class="section-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M1 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V2zM1 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V7zM1 12a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2z"/></svg>
+          Dot Style
+        </div>
+        <div class="pattern-grid" id="pattern-grid">
+          <button class="pattern-btn active" data-pattern="square" title="Square">
+            <svg viewBox="0 0 32 32" fill="currentColor"><rect x="4" y="4" width="10" height="10"/><rect x="18" y="4" width="10" height="10"/><rect x="4" y="18" width="10" height="10"/><rect x="18" y="18" width="10" height="10"/></svg>
+            <span>Square</span>
+          </button>
+          <button class="pattern-btn" data-pattern="rounded" title="Rounded">
+            <svg viewBox="0 0 32 32" fill="currentColor"><rect x="4" y="4" width="10" height="10" rx="2.5"/><rect x="18" y="4" width="10" height="10" rx="2.5"/><rect x="4" y="18" width="10" height="10" rx="2.5"/><rect x="18" y="18" width="10" height="10" rx="2.5"/></svg>
+            <span>Rounded</span>
+          </button>
+          <button class="pattern-btn" data-pattern="dots" title="Dots">
+            <svg viewBox="0 0 32 32" fill="currentColor"><circle cx="9" cy="9" r="5"/><circle cx="23" cy="9" r="5"/><circle cx="9" cy="23" r="5"/><circle cx="23" cy="23" r="5"/></svg>
+            <span>Dots</span>
+          </button>
+          <button class="pattern-btn" data-pattern="classy" title="Classy">
+            <svg viewBox="0 0 32 32" fill="currentColor"><path d="M4 8.5A4.5 4.5 0 0 1 8.5 4H14v10H8.5A4.5 4.5 0 0 1 4 9.5V8.5z"/><path d="M18 4h5.5A4.5 4.5 0 0 1 28 8.5v1A4.5 4.5 0 0 1 23.5 14H18V4z"/><path d="M4 22.5A4.5 4.5 0 0 1 8.5 18H14v10H8.5A4.5 4.5 0 0 1 4 23.5v-1z"/><rect x="18" y="18" width="10" height="10" rx="2"/></svg>
+            <span>Classy</span>
+          </button>
+          <button class="pattern-btn" data-pattern="extra-rounded" title="Extra Rounded">
+            <svg viewBox="0 0 32 32" fill="currentColor"><rect x="4" y="4" width="10" height="10" rx="5"/><rect x="18" y="4" width="10" height="10" rx="5"/><rect x="4" y="18" width="10" height="10" rx="5"/><rect x="18" y="18" width="10" height="10" rx="5"/></svg>
+            <span>Pill</span>
+          </button>
+          <button class="pattern-btn" data-pattern="diamond" title="Diamond">
+            <svg viewBox="0 0 32 32" fill="currentColor"><polygon points="9,4 14,9 9,14 4,9"/><polygon points="23,4 28,9 23,14 18,9"/><polygon points="9,18 14,23 9,28 4,23"/><polygon points="23,18 28,23 23,28 18,23"/></svg>
+            <span>Diamond</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Colors -->
+      <section class="section">
+        <div class="section-label">
+          <svg class="section-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm4 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM5.5 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
+          Colors
+        </div>
+        <div class="color-row">
+          <div class="color-field">
+            <label class="color-field-label">Foreground</label>
+            <div class="color-input-wrap">
+              <input type="color" id="fg-color" value="#000000">
+              <input type="text" id="fg-hex" class="hex-input" value="#000000" maxlength="7" spellcheck="false">
+            </div>
+          </div>
+          <div class="color-field">
+            <label class="color-field-label">Background</label>
+            <div class="color-input-wrap">
+              <input type="color" id="bg-color" value="#ffffff">
+              <input type="text" id="bg-hex" class="hex-input" value="#ffffff" maxlength="7" spellcheck="false">
+            </div>
+          </div>
+        </div>
+        <div class="color-presets">
+          <span class="presets-label">Presets</span>
+          <button class="preset-swatch" data-fg="#000000" data-bg="#ffffff" style="background:#000" title="Classic"></button>
+          <button class="preset-swatch" data-fg="#1e3a5f" data-bg="#e8f4fd" style="background:linear-gradient(135deg,#1e3a5f,#e8f4fd)" title="Ocean"></button>
+          <button class="preset-swatch" data-fg="#5b21b6" data-bg="#f5f3ff" style="background:linear-gradient(135deg,#5b21b6,#f5f3ff)" title="Violet"></button>
+          <button class="preset-swatch" data-fg="#065f46" data-bg="#ecfdf5" style="background:linear-gradient(135deg,#065f46,#ecfdf5)" title="Forest"></button>
+          <button class="preset-swatch" data-fg="#7c2d12" data-bg="#fff7ed" style="background:linear-gradient(135deg,#7c2d12,#fff7ed)" title="Amber"></button>
+          <button class="preset-swatch" data-fg="#ffffff" data-bg="#0f0f0f" style="background:#111;border-color:#333" title="Dark"></button>
+          <button class="preset-swatch" data-fg="#e11d48" data-bg="#fff1f2" style="background:linear-gradient(135deg,#e11d48,#fff1f2)" title="Rose"></button>
+        </div>
+      </section>
+
+      <!-- Error Correction -->
+      <section class="section">
+        <div class="section-label">
+          <svg class="section-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+          Error Correction
+        </div>
+        <div class="ec-group" id="error-level">
+          <button class="ec-btn" data-value="L">
+            <span class="ec-letter">L</span>
+            <span class="ec-pct">7%</span>
+          </button>
+          <button class="ec-btn" data-value="M">
+            <span class="ec-letter">M</span>
+            <span class="ec-pct">15%</span>
+          </button>
+          <button class="ec-btn" data-value="Q">
+            <span class="ec-letter">Q</span>
+            <span class="ec-pct">25%</span>
+          </button>
+          <button class="ec-btn active" data-value="H">
+            <span class="ec-letter">H</span>
+            <span class="ec-pct">30%</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Size -->
+      <section class="section">
+        <div class="section-label">
+          <svg class="section-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M5 8a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5A.5.5 0 0 1 5 8zM5 4a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5A.5.5 0 0 1 5 4zm-2 4a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm0-4a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm0 8a.5.5 0 1 1 0-1 .5.5 0 0 1 0 1zm2 0a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5z"/></svg>
+          Output Size — <strong id="size-value">400</strong>px
+        </div>
+        <input type="range" id="qr-size" min="200" max="800" step="50" value="400">
+        <div class="range-marks">
+          <span>200</span><span>400</span><span>600</span><span>800</span>
+        </div>
+      </section>
+
+      <!-- Logo -->
+      <section class="section">
+        <div class="section-label">
+          <svg class="section-icon" viewBox="0 0 16 16" fill="currentColor"><path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/><path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/></svg>
+          Logo / Brand
+          <span class="badge">Optional</span>
+        </div>
+        <div class="logo-drop-zone" id="logo-drop">
+          <div id="logo-placeholder" class="drop-placeholder">
+            <div class="drop-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.632-8.664 6.002 6.002 0 0 1 11.76 0 4.5 4.5 0 0 1-1.628 8.664h-8.5z"/></svg>
+            </div>
+            <p class="drop-title">Drop image here</p>
+            <p class="drop-hint">PNG, JPG, SVG · Square recommended</p>
+          </div>
+          <div id="logo-preview" class="drop-preview" style="display:none">
+            <img id="logo-img" alt="logo preview">
+            <div class="logo-meta">
+              <span id="logo-name" class="logo-filename">logo.png</span>
+              <button class="logo-remove-btn" id="logo-remove" title="Remove">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+              </button>
+            </div>
+          </div>
+          <input type="file" id="logo-file" accept="image/*" hidden>
+        </div>
+        <div id="logo-options" style="display:none">
+          <div class="logo-controls">
+            <div class="logo-ctrl">
+              <span class="logo-ctrl-label">Size</span>
+              <input type="range" id="logo-size" min="10" max="30" value="15">
+              <span id="logo-size-value" class="ctrl-val">15%</span>
+            </div>
+            <div class="logo-ctrl">
+              <span class="logo-ctrl-label">Padding</span>
+              <input type="range" id="logo-padding" min="0" max="20" value="8">
+              <span id="logo-padding-value" class="ctrl-val">8px</span>
+            </div>
+          </div>
+          <div class="logo-style-row">
+            <span class="logo-ctrl-label">Frame</span>
+            <div class="logo-frame-opts" id="logo-frame-opts">
+              <button class="frame-btn active" data-frame="square" title="Square">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14"/></svg>
+              </button>
+              <button class="frame-btn" data-frame="rounded" title="Rounded">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="4"/></svg>
+              </button>
+              <button class="frame-btn" data-frame="circle" title="Circle">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/></svg>
+              </button>
+              <button class="frame-btn" data-frame="none" title="No frame">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M4.293 4.293a1 1 0 0 1 1.414 0L10 8.586l4.293-4.293a1 1 0 1 1 1.414 1.414L11.414 10l4.293 4.293a1 1 0 0 1-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 0 1-1.414-1.414L8.586 10 4.293 5.707a1 1 0 0 1 0-1.414z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <button class="btn-generate" id="generate-btn">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 0 1 1 1v2.101a7.002 7.002 0 0 1 11.601 2.566 1 1 0 1 1-1.885.666A5.002 5.002 0 0 0 5.999 7H9a1 1 0 0 1 0 2H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm.008 9.057a1 1 0 0 1 1.276.61A5.002 5.002 0 0 0 14.001 13H11a1 1 0 1 1 0-2h5a1 1 0 0 1 1 1v5a1 1 0 1 1-2 0v-2.101a7.002 7.002 0 0 1-11.601-2.566 1 1 0 0 1 .61-1.276z" clip-rule="evenodd"/></svg>
+        Generate QR Code
+      </button>
+    </div>
+
+    <!-- RIGHT: Preview -->
+    <div class="preview-panel">
+      <div class="preview-top">
+        <div class="preview-title">
+          <h2>Preview</h2>
+          <div class="status-badge" id="status-badge">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-container" id="canvas-wrap">
+        <div class="canvas-bg" id="canvas-bg">
+          <canvas id="qr-canvas"></canvas>
+        </div>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-qr-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.2">
+              <rect x="8" y="8" width="26" height="26" rx="4" stroke="currentColor" stroke-width="3"/>
+              <rect x="46" y="8" width="26" height="26" rx="4" stroke="currentColor" stroke-width="3"/>
+              <rect x="8" y="46" width="26" height="26" rx="4" stroke="currentColor" stroke-width="3"/>
+              <rect x="14" y="14" width="14" height="14" rx="2" fill="currentColor"/>
+              <rect x="52" y="14" width="14" height="14" rx="2" fill="currentColor"/>
+              <rect x="14" y="52" width="14" height="14" rx="2" fill="currentColor"/>
+              <rect x="46" y="46" width="8" height="8" rx="1" fill="currentColor"/>
+              <rect x="58" y="46" width="8" height="8" rx="1" fill="currentColor"/>
+              <rect x="46" y="58" width="8" height="8" rx="1" fill="currentColor"/>
+              <rect x="58" y="58" width="8" height="8" rx="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <p>Your QR code will appear here</p>
+          <p class="empty-sub">Fill in the content and click generate</p>
+        </div>
+      </div>
+
+      <div class="preview-actions" id="preview-actions" style="display:none">
+        <button class="action-btn action-primary" id="download-png">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+          PNG
+        </button>
+        <button class="action-btn action-primary" id="download-svg">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+          SVG
+        </button>
+        <button class="action-btn action-outline" id="copy-clipboard">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+          Copy
+        </button>
+      </div>
+
+      <div class="qr-tip" id="qr-tip" style="display:none">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+        Use error correction <strong>H</strong> when adding a logo for best scan reliability.
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span>QR Studio</span>
+    <span class="footer-sep">·</span>
+    <span>Client-side only — nothing leaves your browser</span>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
